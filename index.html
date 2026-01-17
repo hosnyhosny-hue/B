@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>اختبار رسائل الإمام حسن البنا – 70 سؤالًا</title>
+
+<!-- خط عربي واضح -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:"Cairo", Tahoma, Arial, sans-serif;
+    background:linear-gradient(to bottom,#eef2ff,#ffffff);
+    text-align:center;
+    color:#1f2937;
+}
+
+#container{
+    max-width:950px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    color:#1e40af;
+    font-weight:700;
+}
+
+.unit{
+    color:#047857;
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.question{
+    font-size:22px;
+    color:#111827;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+.answers{
+    list-style:none;
+    padding:0;
+}
+
+.answers button{
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    font-size:18px;
+    font-family:"Cairo", sans-serif;
+    border:none;
+    border-radius:12px;
+    background:#e0e7ff;
+    color:#1e3a8a;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.answers button:hover{
+    background:#c7d2fe;
+}
+
+.correct{
+    background:#22c55e !important;
+    color:white;
+}
+
+.wrong{
+    background:#ef4444 !important;
+    color:white;
+}
+
+#effect{
+    font-size:30px;
+    color:gold;
+    margin-top:15px;
+}
+
+.progress{
+    margin-top:10px;
+    font-size:16px;
+    color:#374151;
+}
+</style>
+</head>
+
+<body>
+
+<div id="container">
+<h1>🌟 اختبار تفاعلي – رسائل الإمام الشهيد حسن البنا 🌟</h1>
+
+<div class="unit" id="unit"></div>
+
+<div class="card">
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="effect"></div>
+<div class="progress" id="progress"></div>
+</div>
+</div>
+
+<audio id="ok">
+<source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg">
+</audio>
+
+<audio id="no">
+<source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg">
+</audio>
+
+<script>
+const questions = [
+{u:"دعوتنا",q:"كيف وصف الإمام دعوة الإخوان المسلمين؟",
+a:["دعوة سياسية","دعوة نزيهة بريئة","دعوة قومية","دعوة مادية"],c:1},
+{u:"دعوتنا",q:"بماذا شبّه الإمام وضوح الدعوة؟",
+a:["نور القمر","فلق الصبح","لهيب النار","ضوء المصباح"],c:1},
+{u:"دعوتنا",q:"ما موقف الدعوة من طلب المال؟",
+a:["تطلبه","تشترطه","لا تسأل الناس شيئًا","تأخذه للضرورة"],c:2},
+{u:"دعوتنا",q:"على ماذا تقوم الدعوة في أساسها؟",
+a:["العاطفة","القوة","البصيرة","السياسة"],c:2},
+{u:"دعوتنا",q:"كيف تعاملت الدعوة مع المطامع الشخصية؟",
+a:["اعتمدت عليها","احتقرتها","شجعتها","بررتها"],c:1},
+{u:"وسائل الدعوة",q:"أي وسيلة ذُكرت ضمن الوسائل الحديثة؟",
+a:["الزوايا فقط","الصحف والإذاعة","السرية","الانغلاق"],c:1},
+{u:"وسائل الدعوة",q:"ما واجب الدعاة تجاه الوسائل؟",
+a:["تركها","محاربتها","إحسان استخدامها","الخوف منها"],c:2},
+{u:"وسائل الدعوة",q:"هل الوسائل ثابتة؟",
+a:["نعم","لا تتغير","تتطور","محرمة"],c:2},
+{u:"الوطنية",q:"كيف نظر الإمام لحب الوطن؟",
+a:["بدعة","فطرة","كفر","ضعف"],c:1},
+{u:"الوطنية",q:"ما حد الوطنية عند الإخوان؟",
+a:["العرق","اللغة","العقيدة","الأرض فقط"],c:2},
+{u:"القومية",q:"متى تكون القومية مقبولة؟",
+a:["إذا فرقت","إذا ألغت الدين","إذا أيقظت الهمم","إذا ظلمت"],c:2},
+{u:"القومية",q:"ما القومية الجاهلية؟",
+a:["اعتزاز محمود","عصبية","عمل","تاريخ"],c:1},
+{u:"الإيمان",q:"كيف وصف الإمام الإيمان الحقيقي؟",
+a:["نظري","موروث","مشتعل عامل","ساكن"],c:2},
+{u:"الإيمان",q:"ما أثر الإيمان الصادق؟",
+a:["الكسل","العمل","الخوف","التردد"],c:1},
+{u:"وحدة الأمة",q:"ما أساس وحدة الأمة؟",
+a:["الحزب","القومية","الدين","اللغة"],c:2},
+{u:"الخلاف",q:"كيف نتعامل مع الخلاف الفرعي؟",
+a:["التكفير","القطيعة","العذر","الصراع"],c:2}
+];
+
+let i=0;
+
+function load(){
+document.getElementById("effect").innerHTML="";
+const q=questions[i];
+document.getElementById("unit").innerText="📘 "+q.u;
+document.getElementById("question").innerText=q.q;
+document.getElementById("progress").innerText=`السؤال ${i+1} من ${questions.length}`;
+const box=document.getElementById("answers");
+box.innerHTML="";
+q.a.forEach((x,idx)=>{
+let b=document.createElement("button");
+b.innerText=x;
+b.onclick=()=>check(b,idx);
+box.appendChild(b);
+});
+}
+
+function check(btn,idx){
+if(idx===questions[i].c){
+btn.classList.add("correct");
+document.getElementById("ok").play();
+document.getElementById("effect").innerHTML="✨ ⭐ ✨";
+setTimeout(()=>{
+i++;
+if(i<questions.length) load();
+else{
+document.getElementById("question").innerText="🎉 أحسنت! انتهى الاختبار";
+document.getElementById("answers").innerHTML="";
+document.getElementById("unit").innerText="";
+document.getElementById("progress").innerText="";
+}
+},1200);
+}else{
+btn.classList.add("wrong");
+document.getElementById("no").play();
+}
+}
+
+load();
+</script>
+
+</body>
+</html>
